@@ -23,6 +23,7 @@ def call_with_sdk():
 
 
 def call_raw_http():
+    print("Model:", MODEL)
     api_key = os.environ.get("ANTHROPIC_API_KEY")
     if not api_key:
         print("Set ANTHROPIC_API_KEY environment variable first")
@@ -48,8 +49,8 @@ def call_raw_http():
 
 
 if __name__ == "__main__":
-    print("=== API Calls ===\n")
-    print("1. Using the SDK:")
-    call_with_sdk()
+    # print("=== API Calls ===\n")
+    # print("1. Using the SDK:")
+    # call_with_sdk()
     print("\n2. Using raw HTTP:")
     call_raw_http()
