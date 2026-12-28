@@ -1,7 +1,7 @@
-FROM --platform=linux/amd64 nvidia/cuda:12.4.1-devel-ubuntu22.04
+FROM --platform=linux/amd64 nvidia/cuda:12.4.1-runtime-ubuntu22.04
 
 ENV DEBIAN_FRONTEND=noninteractive
-ENV PYTHONUNBUFFERED=1
+ENV PYTHONUNBUFFERED=`1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     software-properties-common \
@@ -31,6 +31,10 @@ RUN python -m pip install --no-cache-dir \
     torchaudio==2.6.0+cu124 \
     --index-url https://download.pytorch.org/whl/cu124
 
+    # Install regular Python packages
+RUN python -m pip install --no-cache-dir --ignore-installed \
+    flask==3.1.3
+
 RUN python -m pip install --no-cache-dir \
     numpy \
     pandas \
@@ -40,7 +44,7 @@ RUN python -m pip install --no-cache-dir \
     transformers \
     datasets \
     accelerate \
-    safetensors
+    safetensors 
 
 WORKDIR /workspace
 
