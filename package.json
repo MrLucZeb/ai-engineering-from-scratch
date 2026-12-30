@@ -23,5 +23,8 @@
     "pagefind": "1.5.2",
     "pyodide": "314.0.7",
     "shiki": "4.5.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0"
   }
 }
